@@ -3,6 +3,7 @@ import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
 
 import { AppFeature } from 'constants/appFeature';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { canCreateShareLink } from 'features/shareLinks/utils/canCreateShareLink';
 
 import browser from '../scripts/browser';
 import { copy } from '../scripts/clipboard';
@@ -349,6 +350,14 @@ export async function getCommands(options) {
         });
     }
 
+    if (!browser.tv && options.share !== false && await canCreateShareLink(item, user)) {
+        commands.push({
+            name: globalize.translate('CreateShareLink'),
+            id: 'createsharelink',
+            icon: 'add_link'
+        });
+    }
+
     if (options.openAlbum !== false && item.AlbumId && item.MediaType !== 'Photo') {
         commands.push({
             name: globalize.translate('ViewAlbum'),
@@ -590,6 +599,11 @@ function executeCommand(item, id, options) {
                     title: item.Name,
                     text: item.Overview,
                     url: `${api.getUri('/web/')}${appRouter.getRouteUrl(item)}`
+                });
+                break;
+            case 'createsharelink':
+                import('features/shareLinks/showShareLinkDialog').then(({ showShareLinkDialog }) => {
+                    showShareLinkDialog(item).then(getResolveFunction(resolve, id), getResolveFunction(resolve, id));
                 });
                 break;
             case 'album':

@@ -6,6 +6,7 @@ import { appHost } from 'components/apphost';
 import layoutManager from 'components/layoutManager';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
+import { useShareLinkServerSettings } from 'features/shareLinks/api/useShareLinkServerSettings';
 import { AppFeature } from 'constants/appFeature';
 import LinkButton from 'elements/emby-button/LinkButton';
 import { useApi } from 'hooks/useApi';
@@ -25,6 +26,7 @@ const UserSettingsPage: FC = () => {
         isPending: isQuickConnectEnabledPending
     } = useQuickConnectEnabled();
     const { data: users } = useUsers();
+    const { data: shareLinkSettings } = useShareLinkServerSettings();
     const [ user, setUser ] = useState<UserDto>();
 
     const userId = useMemo(() => (
@@ -108,6 +110,27 @@ const UserSettingsPage: FC = () => {
                                     <div className='listItemBody'>
                                         <div className='listItemBodyText'>
                                             {globalize.translate('QuickConnect')}
+                                        </div>
+                                    </div>
+                                </div>
+                            </LinkButton>
+                        )}
+
+                        {isLoggedInUser && shareLinkSettings?.CanCreate && (
+                            <LinkButton
+                                href='#/mysharelinks'
+                                className='lnkShareLinks listItem-border'
+                                style={{
+                                    display: 'block',
+                                    margin: 0,
+                                    padding: 0
+                                }}
+                            >
+                                <div className='listItem'>
+                                    <span className='material-icons listItemIcon listItemIcon-transparent link' aria-hidden='true' />
+                                    <div className='listItemBody'>
+                                        <div className='listItemBodyText'>
+                                            {globalize.translate('HeaderMyShareLinks')}
                                         </div>
                                     </div>
                                 </div>

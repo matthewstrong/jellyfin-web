@@ -188,6 +188,7 @@ const Profile = ({ userDto }: ProfileProps) => {
         (page.querySelector('.chkRemoteControlSharedDevices') as HTMLInputElement).checked = !!userDto.Policy?.EnableSharedDeviceControl;
         (page.querySelector('.chkEnableRemoteControlOtherUsers') as HTMLInputElement).checked = !!userDto.Policy?.EnableRemoteControlOfOtherUsers;
         (page.querySelector('.chkEnableDownloading') as HTMLInputElement).checked = !!userDto.Policy?.EnableContentDownloading;
+        (page.querySelector('.chkEnablePublicSharing') as HTMLInputElement).checked = !!userDto.Policy?.EnablePublicSharing;
         (page.querySelector('.chkManageLiveTv') as HTMLInputElement).checked = !!userDto.Policy?.EnableLiveTvManagement;
         (page.querySelector('.chkEnableLiveTvAccess') as HTMLInputElement).checked = !!userDto.Policy?.EnableLiveTvAccess;
         (page.querySelector('.chkEnableMediaPlayback') as HTMLInputElement).checked = !!userDto.Policy?.EnableMediaPlayback;
@@ -237,6 +238,7 @@ const Profile = ({ userDto }: ProfileProps) => {
             user.Policy.EnableSubtitleManagement = (page.querySelector('.chkEnableSubtitleManagement') as HTMLInputElement).checked;
             user.Policy.ForceRemoteSourceTranscoding = (page.querySelector('.chkForceRemoteSourceTranscoding') as HTMLInputElement).checked;
             user.Policy.EnableContentDownloading = (page.querySelector('.chkEnableDownloading') as HTMLInputElement).checked;
+            user.Policy.EnablePublicSharing = (page.querySelector('.chkEnablePublicSharing') as HTMLInputElement).checked;
             user.Policy.EnableRemoteAccess = (page.querySelector('.chkRemoteAccess') as HTMLInputElement).checked;
             user.Policy.RemoteClientBitrateLimit = Math.floor(1e6 * parseFloat((page.querySelector('#txtRemoteClientBitrateLimit') as HTMLInputElement).value || '0'));
             user.Policy.LoginAttemptsBeforeLockout = parseInt((page.querySelector('#txtLoginAttemptsBeforeLockout') as HTMLInputElement).value || '0', 10);
@@ -528,6 +530,15 @@ const Profile = ({ userDto }: ProfileProps) => {
                     />
                     <div className='fieldDescription checkboxFieldDescription'>
                         {globalize.translate('OptionAllowContentDownloadHelp')}
+                    </div>
+                </div>
+                <div className='checkboxContainer checkboxContainer-withDescription'>
+                    <CheckBoxElement
+                        className='chkEnablePublicSharing'
+                        title='OptionAllowShareLinks'
+                    />
+                    <div className='fieldDescription checkboxFieldDescription'>
+                        {globalize.translate('OptionAllowShareLinksHelp')}
                     </div>
                 </div>
                 <div className='checkboxContainer checkboxContainer-withDescription' id='fldIsEnabled'>

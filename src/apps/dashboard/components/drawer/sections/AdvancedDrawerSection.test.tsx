@@ -17,6 +17,7 @@ vi.mock('lib/globalize', () => ({
 const navigation = [
     { key: 'TabNetworking', path: '/dashboard/networking' },
     { key: 'HeaderApiKeys', path: '/dashboard/keys' },
+    { key: 'HeaderShareLinks', path: '/dashboard/sharelinks' },
     { key: 'HeaderBackups', path: '/dashboard/backups' },
     { key: 'TabLogs', path: '/dashboard/logs' },
     { key: 'TabScheduledTasks', path: '/dashboard/tasks' }
@@ -41,14 +42,14 @@ function setup(initialPath = '/dashboard') {
 }
 
 describe('AdvancedDrawerSection', () => {
-    it('renders a labeled list with five visible links in navigation order', () => {
+    it('renders a labeled list with six visible links in navigation order', () => {
         const { list } = setup();
 
         expect(list.getByText('translated:TabAdvanced')).toBeVisible();
-        expect(list.getAllByRole('listitem')).toHaveLength(5);
+        expect(list.getAllByRole('listitem')).toHaveLength(6);
 
         const links = list.getAllByRole('link');
-        expect(links).toHaveLength(5);
+        expect(links).toHaveLength(6);
         for (const [ index, { key } ] of navigation.entries()) {
             const link = list.getByRole('link', { name: `translated:${key}` });
             expect(link).toBeVisible();
